@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built by Yahir | Websites for local shops in the IE</title>
+<meta name="description" content="Websites for local businesses around Eastvale, Norco and Corona. Free homepage mockup before you pay anything.">
+
+<!-- Link preview when you DM or text the URL -->
+<meta property="og:title" content="Built by Yahir">
+<meta property="og:description" content="Websites for local shops in the IE. Free homepage mockup before you pay anything.">
+<meta property="og:image" content="/images/og.jpg">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+  /* Archivo variable font: width 62-125%, weight 100-900 */
+  @font-face {
+    font-family: "Archivo";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/files/archivo-latin-standard-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* Big Shoulders Display: headlines */
+  @font-face {
+    font-family: "Big Shoulders Display";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/big-shoulders-display@5.3.1/files/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+
+<!--
+  TO DO before you deploy:
+  1. Replace hello@builtbyyahir.com with your real email.
+  2. Put screenshots in /images: atrain.jpg, og.jpg (1200x630 for link previews).
+  3. Paste Adrian's real quote into the reviews section. Until you have it, add the
+     hidden attribute to <section id="reviews"> so the placeholder never goes live.
+  4. Contact form: run supabase-setup.sql in your Supabase project, then put your
+     project URL and anon key in SUPABASE_URL / SUPABASE_ANON_KEY near the bottom.
+-->
+
+<style>
+  :root {
+    --black: #000;
+    --white: #f3f2ef;         /* text: soft white */
+    --paper: #efede8;         /* pricing band and the hero card */
+    --gray: #a3a3a3;
+    --line: #2b2b2b;
+    --ink-soft: #4d4d4d;
+    --accent: #f5a524;          /* gold */
+    --accent-light: #ffd166;
+    --on-accent: #241600;     /* text on gold */
+    --accent-dark: #8a5a00;   /* gold text on light backgrounds */
+    --accent-shine: linear-gradient(135deg, var(--accent), var(--accent-light));
+    --glow: 0 0 26px rgba(245, 165, 36, .35);
+    --glow-strong: 0 0 36px rgba(245, 165, 36, .6);
+    --font-display: "Big Shoulders Display", "Archivo", system-ui, sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+    --max: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+  .skip {
+    position: absolute; left: -999px; top: 1rem; z-index: 20;
+    background: var(--white); color: var(--black);
+    padding: .5rem 1rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+  }
+  .skip:focus { left: 1rem; }
+
+  /* Type */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: .88;
+    letter-spacing: -.005em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: .92;
+  }
+  h3 { font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
+  .lede { font-size: clamp(1.125rem, 1.6vw, 1.3rem); max-width: 34em; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; height: 4.25rem;
+  }
+  .logo {
+    font-family: var(--font-display); font-weight: 900; font-size: 1.8rem;
+    text-decoration: none; line-height: 1;
+  }
+  .nav { display: flex; align-items: center; gap: 1.75rem; }
+  .nav-link { text-decoration: none; font-size: 1rem; color: var(--gray); }
+  .nav-link:hover { color: var(--white); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: .75rem 1.4rem;
+    border: 2px solid transparent; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 1.2;
+    transition: box-shadow .2s, filter .2s, background-color .15s, color .15s;
+  }
+  .btn-solid {
+    background: var(--accent-shine);
+    color: var(--on-accent);
+    box-shadow: var(--glow);
+  }
+  .btn-solid:hover { box-shadow: var(--glow-strong); filter: brightness(1.08); }
+  .btn-line { background: transparent; border-color: var(--white); color: var(--white); }
+  .btn-line:hover { background: var(--white); color: var(--black); }
+  .btn-sm { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: .95rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+  /* Hero, with the gold glow behind it */
+  .hero {
+    padding-block: clamp(3rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
+    background:
+      radial-gradient(circle at 82% 8%, rgba(245, 165, 36, .22), transparent 38%),
+      radial-gradient(circle at 12% 18%, rgba(255, 209, 102, .10), transparent 32%);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.4fr .85fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: end;
+  }
+  .hero .lede { margin-top: 1.75rem; }
+  .note { margin-top: 1.1rem; font-size: 1rem; color: var(--gray); }
+
+  /* The listing card: a business with no website, until it gets one */
+  .listing {
+    justify-self: end;
+    width: 100%; max-width: 26rem;
+    background: var(--paper); color: var(--black);
+    border-radius: 22px;
+    padding: 1.6rem;
+    transition: box-shadow .8s;
+  }
+  .listing-name { font-family: var(--font-display); font-weight: 900; font-size: 1.75rem; line-height: 1.1; }
+  .listing-meta { margin-top: .2rem; font-size: .95rem; color: var(--ink-soft); }
+  .listing-open { margin-top: .75rem; font-size: .95rem; }
+  .listing-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.35rem; }
+  .chip {
+    flex: 1 1 auto;
+    padding: .55rem .8rem;
+    border: 2px solid var(--black); border-radius: 999px;
+    font-size: .9rem; font-weight: 700; text-align: center; white-space: nowrap;
+  }
+  .chip-web {
+    border-style: dashed; border-color: #767676; color: #767676;
+    transition: background-color .5s, color .5s, border-color .5s, box-shadow .5s;
+  }
+  .chip-web .after { display: none; }
+  .listing-url {
+    margin-top: 1rem; font-size: .95rem; font-weight: 600;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity .5s .25s, transform .5s .25s;
+  }
+  .listing.is-built { box-shadow: 0 0 60px rgba(245, 165, 36, .35); }
+  .listing.is-built .chip-web {
+    background: var(--accent-shine); color: var(--on-accent);
+    border-color: transparent; border-style: solid;
+    box-shadow: 0 0 18px rgba(245, 165, 36, .5);
+  }
+  .listing.is-built .chip-web .before { display: none; }
+  .listing.is-built .chip-web .after { display: inline; }
+  .listing.is-built .listing-url { opacity: 1; transform: none; color: var(--accent-dark); }
+
+  /* Sections */
+  .section {
+    padding-block: clamp(4rem, 9vw, 7rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 4.25rem;
+  }
+  .section-lede { margin-top: 1rem; margin-bottom: 3rem; max-width: 34em; color: var(--gray); }
+
+  /* Work */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .shot {
+    position: relative; display: block;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden;
+    background: #161616;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .shot:hover { border-color: var(--accent); box-shadow: var(--glow); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shot-fallback {
+    display: none; position: absolute; inset: 0;
+    align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--gray);
+  }
+  .shot.is-empty .shot-fallback { display: flex; }
+  .project h3 { margin-top: 1.1rem; }
+  .project h3 a { text-decoration: none; }
+  .project h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .project p { margin-top: .35rem; max-width: 32em; color: var(--gray); }
+  .project-link { display: inline-block; margin-top: .6rem; font-weight: 700; color: var(--accent-light); text-underline-offset: .2em; }
+
+  .next-slot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 2px dashed #555; border-radius: 6px;
+  }
+  .next-slot p { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1; }
+
+  /* Featured project */
+  .feature {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .feature h3 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+  .feature h3 a { text-decoration: none; }
+  .feature h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+  .feature p { margin-top: .75rem; max-width: 30em; color: var(--gray); }
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+
+  /* How it works */
+  .steps {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .steps li { border-top: 2px solid var(--white); padding-top: 1.25rem; }
+  .step-num {
+    display: block; margin-bottom: .75rem;
+    font-family: var(--font-display); font-weight: 900; font-size: 3.5rem; line-height: 1;
+  }
+  .steps h3 { margin-bottom: .5rem; }
+  .steps p { font-size: 1rem; color: var(--gray); }
+
+  /* Pricing: the one white section */
+  .pricing { background: var(--paper); color: var(--black); border-top: none; }
+  .pricing .section-lede { color: var(--ink-soft); }
+  .pricing :focus-visible { outline-color: var(--accent-dark); }
+  .price-list { list-style: none; border-bottom: 2px solid var(--black); }
+  .price-row {
+    display: grid;
+    grid-template-columns: 15rem 1fr auto;
+    gap: 1rem 2.5rem;
+    align-items: baseline;
+    padding-block: 1.75rem;
+    border-top: 2px solid var(--black);
+  }
+  .price-row h3 { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1; }
+  .price-row p { max-width: 34em; color: var(--ink-soft); }
+  .price { text-align: right; white-space: nowrap; }
+  .price small { display: block; font-size: .9rem; color: var(--ink-soft); }
+  .price strong { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; }
+  .price-note { margin-top: 1.75rem; max-width: 40em; color: var(--ink-soft); }
+
+  /* Questions */
+  .faq { max-width: 52rem; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding-block: 1.35rem;
+    font-size: 1.2rem; font-weight: 700;
+    list-style: none; cursor: pointer;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none;
+    font-size: 1.6rem; font-weight: 400; line-height: 1;
+    transition: transform .2s, color .2s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--accent-light); }
+  .faq details p { max-width: 40em; padding-bottom: 1.5rem; color: var(--gray); }
+
+  /* Contact, with a glow from below */
+  .contact {
+    background: radial-gradient(circle at 20% 100%, rgba(245, 165, 36, .18), transparent 45%);
+  }
+  .big-number {
+    display: inline-block;
+    margin-top: .5rem;
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(2.5rem, 13vw, 10rem);
+    line-height: .9; letter-spacing: -.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: text-shadow .3s;
+  }
+  .big-number:hover { text-shadow: 0 0 40px rgba(245, 165, 36, .7); }
+
+  /* Reviews */
+  .reviews h2 { margin-bottom: 2.5rem; }
+  .review {
+    max-width: 52rem;
+    padding-left: clamp(1.25rem, 3vw, 2rem);
+    border-left: 3px solid var(--accent);
+  }
+  .review blockquote p {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+  }
+  .review figcaption { margin-top: 1.25rem; color: var(--gray); }
+  .review figcaption a { color: var(--accent-light); text-underline-offset: .2em; }
+
+  /* Contact form */
+  .lead-form {
+    max-width: 40rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .lead-form h3 { margin-bottom: 1.5rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; margin-bottom: .4rem; font-size: 1rem; font-weight: 600; }
+  .optional { font-weight: 400; color: var(--gray); }
+  .field input, .field textarea {
+    width: 100%;
+    padding: .8rem 1rem;
+    background: #0d0d0d; color: var(--white);
+    border: 1px solid #3a3a3a; border-radius: 10px;
+    font: inherit; font-size: 1rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field textarea { min-height: 7rem; resize: vertical; }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(245, 165, 36, .35), 0 0 18px rgba(245, 165, 36, .25);
+  }
+  .field.has-error input { border-color: #ff6b6b; }
+  .field-error { margin-top: .35rem; font-size: .875rem; color: #ff8a8a; }
+  .field-error:empty { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lead-form .btn { margin-top: .5rem; cursor: pointer; }
+  .lead-form .btn:disabled { opacity: .6; cursor: wait; }
+  .form-status { margin-top: 1rem; font-size: 1rem; }
+  .form-status.ok { color: var(--accent-light); }
+  .form-status.err { color: #ff8a8a; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; font-size: .95rem; color: var(--gray); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .listing { justify-self: start; }
+  }
+  @media (max-width: 760px) {
+    .nav-link { display: none; }
+    .work-grid { grid-template-columns: 1fr; }
+    .price-row { grid-template-columns: 1fr; }
+    .price { text-align: left; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .listing, .chip-web, .listing-url, .faq summary::after, .btn, .shot, .big-number, .field input, .field textarea { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top">Built by Yahir</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#questions">Questions</a>
+      <a class="btn btn-solid btn-sm" href="sms:+19092333448?&body=Hey%20Yahir%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business.">Send a text</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1 class="display">Websites for local shops in the IE.</h1>
+        <p class="lede">Serving Eastvale, Norco and Corona. Your homepage gets built first, free, so you can see it before paying anything.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="sms:+19092333448?&body=Hey%20Yahir%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.">Get a free mockup</a>
+          <a class="btn btn-line" href="#work">See the work</a>
+        </div>
+        <p class="note" lang="es">Se habla español.</p>
+      </div>
+
+      <div class="listing" aria-hidden="true">
+        <p class="listing-name">Your shop</p>
+        <p class="listing-meta">Auto detailing in Eastvale</p>
+        <p class="listing-open"><strong>Open now.</strong> Closes 7 PM</p>
+        <div class="listing-actions">
+          <span class="chip">Call</span>
+          <span class="chip">Directions</span>
+          <span class="chip chip-web"><span class="before">No website</span><span class="after">Website</span></span>
+        </div>
+        <p class="listing-url">yourshop.com</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p class="section-lede">A real local business, live right now.</p>
+
+      <article class="feature">
+        <a class="shot" href="https://atraindetailing.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="images/atrain.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('is-empty');this.remove()">
+          <span class="shot-fallback">Add images/atrain.jpg</span>
+        </a>
+        <div class="feature-text">
+          <h3><a href="https://atraindetailing.com" target="_blank" rel="noopener">A Train Detailing</a></h3>
+          <p>Booking site for a mobile detailing business. Customers pick a service, see the price for their car size, and book an open time. The owner gets an email for every booking.</p>
+          <a class="project-link" href="https://atraindetailing.com" target="_blank" rel="noopener">atraindetailing.com</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews" hidden>
+    <div class="wrap">
+      <h2>What clients say</h2>
+      <!-- Paste Adrian's real words here. Never ship the placeholder. -->
+      <figure class="review">
+        <blockquote>
+          <p>[Adrian's quote goes here, in his own words.]</p>
+        </blockquote>
+        <figcaption>Adrian, owner of <a href="https://atraindetailing.com" target="_blank" rel="noopener">A Train Detailing</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-lede">You see your site before you pay for it.</p>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Free homepage mockup</h3>
+          <p>A sample with your name, your photos and your services. No charge to look.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>You pick a package</h3>
+          <p>A small deposit and a one-page agreement get us started. Everything's in writing.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>The full build</h3>
+          <p>About a week for a one-page site, starting once your photos and info are in. You see a preview before it goes live.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>It goes live</h3>
+          <p>You pay the rest, the domain is in your name, and you get every login.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="section-lede">One flat price, quoted before work starts. No hourly billing.</p>
+
+      <ul class="price-list">
+        <li class="price-row">
+          <h3>One-page site</h3>
+          <p>Your services, photos, hours, a map, and a button to call or text you.</p>
+          <div class="price"><small>Starting at</small><strong>$400</strong></div>
+        </li>
+        <li class="price-row">
+          <h3>Multi-page site</h3>
+          <p>3 to 5 pages: home, services, gallery, about and contact. Done in 2 to 3 weeks.</p>
+          <div class="price"><small>Starting at</small><strong>$700</strong></div>
+        </li>
+        <li class="price-row">
+          <h3>Booking site</h3>
+          <p>A multi-page site plus online booking, so customers pick a time and get a confirmation email.</p>
+          <div class="price"><small>Starting at</small><strong>$1,000</strong></div>
+        </li>
+      </ul>
+
+      <p class="price-note">After launch, small edits like new prices or photos are $50 each. Anything bigger gets a quote first.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="sms:+19092333448?&body=Hey%20Yahir%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.">Get a free mockup</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="section-lede">The stuff people usually ask before we start.</p>
+
+      <div class="faq">
+        <details>
+          <summary>Is there anything to pay upfront?</summary>
+          <p>Not for the mockup. For the full site, a small deposit gets it started and the rest is due when it goes live.</p>
+        </details>
+        <details>
+          <summary>Who owns the website?</summary>
+          <p>You do. The domain is registered in your name, and you get every login when the site launches.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>About a week for a one-page site, 2 to 3 weeks for bigger ones. The clock starts once your photos and info are in.</p>
+        </details>
+        <details>
+          <summary>What about changes after launch?</summary>
+          <p>Send a text. Small edits like new prices or photos are $50. Bigger changes get a quote first.</p>
+        </details>
+        <details lang="es">
+          <summary>¿Se habla español?</summary>
+          <p>Sí. Todo el proceso puede ser en español, desde la primera plática hasta el sitio terminado.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2>Get your free mockup.</h2>
+      <p class="section-lede">Text your business name and get a free homepage mockup back.</p>
+      <a class="big-number" href="sms:+19092333448?&body=Hey%20Yahir%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.">(909) 233-3448</a>
+      <div class="actions">
+        <a class="btn btn-solid" href="sms:+19092333448?&body=Hey%20Yahir%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.">Send a text</a>
+        <a class="btn btn-line" href="tel:+19092333448">Call</a>
+        <a class="btn btn-line" href="mailto:haroedgar253@gmail.com">Email</a>
+      </div>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <h3>Rather not text? Send a message.</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="lf-name">Your name</label>
+            <input id="lf-name" name="name" type="text" autocomplete="name" required aria-describedby="lf-name-error">
+            <p class="field-error" id="lf-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="lf-business">Business name</label>
+            <input id="lf-business" name="business" type="text" autocomplete="organization" required aria-describedby="lf-business-error">
+            <p class="field-error" id="lf-business-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="lf-phone">Phone</label>
+          <input id="lf-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="lf-phone-error">
+          <p class="field-error" id="lf-phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="lf-message">What do you need? <span class="optional">(optional)</span></label>
+          <textarea id="lf-message" name="message" rows="4" maxlength="2000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn btn-solid" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Built by Yahir</span>
+    <span>Eastvale, CA</span>
+  </div>
+</footer>
+
+<script>
+  // The hero card starts with no website, then gets one.
+  const card = document.querySelector('.listing');
+  if (card) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      card.classList.add('is-built');
+    } else {
+      setTimeout(() => card.classList.add('is-built'), 1400);
+    }
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form -> Supabase "leads" table (see supabase-setup.sql)
+  const SUPABASE_URL = 'https://ewehmvnkonncwxvocbiq.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_HIiFpcIIckvsNTOD50-LGg_EX6zsyu6';
+  const BACKUP_PHONE = '(909) 233-3448';
+
+  const form = document.getElementById('lead-form');
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  const rules = {
+    name: v => v.trim() ? '' : 'Enter your name.',
+    business: v => v.trim() ? '' : 'Enter your business name.',
+    phone: v => v.replace(/\D/g, '').length >= 10 ? '' : 'Enter a 10-digit phone number.',
+  };
+
+  function showError(field, message) {
+    const input = form.elements[field];
+    const wrap = input.closest('.field');
+    const errorEl = document.getElementById(input.id + '-error');
+    wrap.classList.toggle('has-error', Boolean(message));
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    errorEl.textContent = message;
+  }
+
+  Object.keys(rules).forEach(field => {
+    form.elements[field].addEventListener('input', () => showError(field, ''));
+  });
+
+  function setStatus(message, type) {
+    statusEl.textContent = message;
+    statusEl.className = 'form-status' + (type ? ' ' + type : '');
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    setStatus('', '');
+
+    let firstBad = null;
+    for (const [field, check] of Object.entries(rules)) {
+      const message = check(form.elements[field].value);
+      showError(field, message);
+      if (message && !firstBad) firstBad = form.elements[field];
+    }
+    if (firstBad) { firstBad.focus(); return; }
+
+    // Bots fill the hidden field; people never see it.
+    if (form.elements.website.value) { form.reset(); setStatus('Sent. You\'ll get a text back soon.', 'ok'); return; }
+
+    if (SUPABASE_URL.includes('YOUR-PROJECT')) {
+      setStatus('This form isn\'t connected yet. Text ' + BACKUP_PHONE + ' instead.', 'err');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Prefer': 'return=minimal',
+        },
+        body: JSON.stringify({
+          name: form.elements.name.value.trim(),
+          business: form.elements.business.value.trim(),
+          phone: form.elements.phone.value.trim(),
+          message: form.elements.message.value.trim() || null,
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      setStatus('Sent. You\'ll get a text back soon.', 'ok');
+    } catch (err) {
+      setStatus('Couldn\'t send your message. Text ' + BACKUP_PHONE + ' instead.', 'err');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    }
+  });
+</script>
+</body>
+</html>
